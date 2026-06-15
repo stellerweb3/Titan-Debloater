@@ -36,8 +36,14 @@ fun AppScreen(viewModel: DebloaterViewModel) {
     var selectedTab by remember { mutableStateOf("Apps") }
     var showSafeModeModal by remember { mutableStateOf(false) }
 
+    var showSettingsModal by remember { mutableStateOf(false) }
+
     if (showSafeModeModal) {
         SafeModeModal(viewModel = viewModel, onDismiss = { showSafeModeModal = false })
+    }
+    
+    if (showSettingsModal) {
+        SettingsModal(onDismiss = { showSettingsModal = false })
     }
     
     if (selectedPackage != null) {
@@ -51,7 +57,7 @@ fun AppScreen(viewModel: DebloaterViewModel) {
             .systemBarsPadding()
     ) {
         // Header
-        HeaderSection()
+        HeaderSection(onSettingsClick = { showSettingsModal = true })
 
         if (selectedTab == "Health") {
             SystemHealthSummaryWidget(viewModel)
@@ -78,7 +84,7 @@ fun AppScreen(viewModel: DebloaterViewModel) {
 }
 
 @Composable
-private fun HeaderSection() {
+private fun HeaderSection(onSettingsClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -118,7 +124,7 @@ private fun HeaderSection() {
                     .clip(RoundedCornerShape(14.dp))
                     .background(SurfaceVariantDark)
                     .border(1.dp, BorderDark, RoundedCornerShape(14.dp))
-                    .clickable { },
+                    .clickable { onSettingsClick() },
                 contentAlignment = Alignment.Center
             ) {
                 Text("⚙️", fontSize = 18.sp)
