@@ -1,0 +1,6 @@
+{
+  "name": "CoreVoid Pro",
+  "description": "An aggressive, ML-powered Android debloater and package manager with rollback protection, filtering, community lists, and system stability diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
